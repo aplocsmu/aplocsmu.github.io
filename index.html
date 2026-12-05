@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Basic Page Metadata -->
+  <title>APLoc: Zero-Setup Wi-Fi AP Localization</title>
+  <meta name="description" content="Project webpage for APLoc: Zero-Setup Wi-Fi AP Localization by Hai Truong, Kiat Wee Tan, Douglas Toh, and Rajesh Balan (Singapore Management University)." />
+
+  <!-- Social Media / Link Preview Metadata (Open Graph) -->
+  <!-- Uncomment and update og:image once published on GitHub Pages
+  <meta property="og:title" content="APLoc: Zero-Setup Wi-Fi AP Localization" />
+  <meta property="og:description" content="Zero-setup Wi-Fi Access Point localization — overview, figures, videos, and interactive demos." />
+  <meta property="og:image" content="https://username.github.io/repo-name/assets/images/teaser.jpg" />
+  <meta property="og:type" content="website" />
+  -->
+
+  <!-- Optional: Favicon -->
+  <!-- <link rel="icon" href="assets/images/favicon.ico" /> -->
+
+  <style>
+    /* ==========================================================================
+       Theme Variables (Edit colors, fonts, and spacing here)
+       ========================================================================== */
+    :root {
+      --bg-color: #ffffff;
+      --surface-color: #f8f9fa;
+      --border-color: #e5e7eb;
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --accent-color: #2563eb;
+      --accent-hover: #1d4ed8;
+      --max-width: 900px;
+      --radius: 10px;
+    }
+
+    /* ==========================================================================
+       Base Styles
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-color);
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================================================
+       Layout
+       ========================================================================== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    section:first-of-type {
+      border-top: none;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       Hero / Paper Header
+       ========================================================================== */
+    .hero {
+      text-align: center;
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .venue {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      background-color: #eff6ff;
+      border-radius: 999px;
+    }
+
+    .paper-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.2;
+      margin: 0.25rem 0 1.25rem;
+      font-weight: 700;
+    }
+
+    .authors {
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .author-block {
+      display: inline-block;
+      margin: 0 0.45rem;
+    }
+
+    .affiliations {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .author-emails {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      word-break: break-word;
+    }
+
+    /* Action Buttons (Paper, Code, Video, etc.) */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #ffffff;
+      background-color: var(--text-primary);
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       Teaser (Portrait Photo + 16:9 Looping Video)
+       ========================================================================== */
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 720px) {
+      /* Proportions matched so a 3:4 portrait photo and 16:9 video align in height */
+      .teaser-grid {
+        grid-template-columns: 1fr 2.37fr;
+      }
+    }
+
+    .teaser-item {
+      margin: 0;
+    }
+
+    .teaser-photo-frame {
+      max-width: 340px;
+      margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+    }
+
+    .teaser-photo-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .teaser-video-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .teaser-video-frame .video-wrapper {
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+
+    /* ==========================================================================
+       Figures & Media Placeholders
+       ========================================================================== */
+    figure {
+      margin: 1.5rem 0;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .placeholder-box {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background-color: var(--surface-color);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .figure-grid figure {
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       Text Content & Key Features
+       ========================================================================== */
+    .text-content {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: justify;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 520px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 780px) {
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .feature-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 520px) {
+      .feature-card {
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    .feature-card:hover {
+      border-color: #bfdbfe;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: #eff6ff;
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+
+    .section-note {
+      max-width: 740px;
+      margin: 1rem auto 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ==========================================================================
+       How Does It Work (Compact High-Level Overview)
+       ========================================================================== */
+    .how-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .how-list {
+      margin: 0;
+      padding: 1.15rem 1.35rem 1.15rem 2.25rem;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .how-list li::marker {
+      color: var(--accent-color);
+    }
+
+    .how-list strong {
+      color: var(--text-primary);
+    }
+
+    .how-figures {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .how-figures {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .how-figure {
+      margin: 0;
+    }
+
+    .how-figure-frame {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .how-figure-frame img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+    }
+
+    .how-figure figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       Videos
+       ========================================================================== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .video-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .video-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Responsive 16:9 wrapper for YouTube / Vimeo embeds and local MP4 videos */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      background-color: #000000;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: contain;
+    }
+
+    /* ==========================================================================
+       App Screenshots Carousel
+       ========================================================================== */
+    .carousel {
+      margin-top: 1.5rem;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem 1.25rem;
+      user-select: none;
+    }
+
+    .carousel-viewport {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 225px;
+      margin: 0;
+      padding: 6px;
+      border-radius: 22px;
+      background-color: #111827;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .carousel-slide[data-pos="center"] {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .carousel-slide[data-pos="prev"] {
+      transform: translate(calc(-50% - 240px), -50%) scale(0.84);
+      opacity: 0.45;
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .carousel-slide[data-pos="next"] {
+      transform: translate(calc(-50% + 240px), -50%) scale(0.84);
+      opacity: 0.45;
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .carousel-slide[data-pos="prev"]:hover,
+    .carousel-slide[data-pos="next"]:hover {
+      opacity: 0.72;
+    }
+
+    .carousel-slide[data-pos="far-prev"] {
+      transform: translate(calc(-50% - 360px), -50%) scale(0.72);
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .carousel-slide[data-pos="far-next"] {
+      transform: translate(calc(-50% + 360px), -50%) scale(0.72);
+      opacity: 0;
+      z-index: 1;
+    }
+
+    @media (max-width: 639px) {
+      .carousel-viewport {
+        height: 470px;
+      }
+
+      .carousel-slide {
+        width: 205px;
+      }
+
+      .carousel-slide[data-pos="prev"] {
+        transform: translate(calc(-50% - 210px), -50%) scale(0.82);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .carousel-slide[data-pos="next"] {
+        transform: translate(calc(-50% + 210px), -50%) scale(0.82);
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .carousel-arrow:hover {
+      background-color: var(--accent-color);
+      border-color: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .carousel-arrow--prev {
+      left: 0.5rem;
+    }
+
+    .carousel-arrow--next {
+      right: 0.5rem;
+    }
+
+    .carousel-arrow svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .carousel-caption {
+      text-align: center;
+      max-width: 560px;
+      margin: 0.85rem auto 0;
+      min-height: 3.1rem;
+    }
+
+    .carousel-caption-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 0.2rem;
+    }
+
+    .carousel-caption-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .carousel-controls {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background-color: #cbd5e1;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-dot[aria-selected="true"] {
+      width: 24px;
+      background-color: var(--accent-color);
+    }
+
+    .carousel-toggle {
+      padding: 0.25rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .carousel-toggle:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .carousel-counter {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-slide {
+        transition: none;
+      }
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HERO / HEADER ==================== -->
+  <header class="hero">
+    <div class="container">
+      <!-- Uncomment after acceptance at ACM MobiSys 2027
+      <div class="venue">ACM MobiSys 2027</div>
+      -->
+
+      <h1 class="paper-title">APLoc: Zero-Setup Wi-Fi AP Localization</h1>
+
+      <!-- Authors (in order) -->
+      <div class="authors">
+        <span class="author-block"><a href="mailto:qhtruong@smu.edu.sg">Hai Truong</a></span>
+        <span class="author-block"><a href="mailto:williamtan@smu.edu.sg">Kiat Wee Tan</a></span>
+        <span class="author-block"><a href="mailto:douglastoh@smu.edu.sg">Douglas Toh</a></span>
+        <span class="author-block"><a href="mailto:rajesh@smu.edu.sg">Rajesh Balan</a></span>
+      </div>
+
+      <!-- Affiliation & Emails -->
+      <div class="affiliations">
+        Singapore Management University, Singapore
+      </div>
+      <div class="author-emails">
+        {qhtruong, williamtan, douglastoh, rajesh}@smu.edu.sg
+      </div>
+
+      <!-- Section Links -->
+      <div class="links">
+        <a class="btn" href="#key-features">Key Features</a>
+        <a class="btn" href="#how-it-works">How Does It Work</a>
+        <a class="btn" href="#figures">Overview &amp; Results</a>
+        <a class="btn" href="#videos">Videos</a>
+        <a class="btn" href="#screenshots">App Screenshots</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TEASER ==================== -->
+    <section id="teaser">
+      <div class="teaser-grid">
+        <!-- Teaser Image -->
+        <figure class="teaser-item">
+          <div class="teaser-photo-frame">
+            <img
+              src="assets/images/teaser.jpg"
+              alt="APLoc running live on an unmodified Android smartphone showing estimated Wi-Fi AP locations on an indoor map"
+              width="900"
+              height="1200"
+            />
+          </div>
+          <figcaption>
+            <strong>APLoc on Device:</strong> Live tracking view on an unmodified Android smartphone.
+          </figcaption>
+        </figure>
+
+        <!-- Teaser Video (Local Optimized MP4: Autoplay + Muted + Seamless Loop) -->
+        <figure class="teaser-item">
+          <div class="teaser-video-frame">
+            <div class="video-wrapper">
+              <video
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="metadata"
+                aria-label="APLoc Teaser Demo — Estimating AP and Warm-start">
+                <source src="assets/videos/teaser.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+          </div>
+          <figcaption>
+            <strong>Demo Video:</strong> Estimating AP positions and warm-start localization.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== KEY FEATURES ==================== -->
+    <section id="key-features">
+      <h2>Key Features</h2>
+      <!-- Row 1: Key Features; Row 2: Key Results (drafted from the abstract) -->
+      <div class="features-grid">
+        <!-- Row 1: Key Features -->
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3>Zero Setup</h3>
+          <p>No fingerprinting, pre-surveyed maps, beacons, or AP modifications required.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3>Client-Only &amp; Offline</h3>
+          <p>Runs on unmodified, unrooted Android phones without credentials or Internet.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            </svg>
+          </div>
+          <h3>Auto AP Mapping</h3>
+          <p>Automatically estimates unknown Wi-Fi AP positions as users walk indoors.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+            </svg>
+          </div>
+          <h3>Real-World Ready</h3>
+          <p>Robust across diverse public venues, outperforming built-in and inertial baselines.</p>
+        </article>
+
+        <!-- Row 2: Key Results -->
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <h3>4.1 m AP Error</h3>
+          <p>Localizes 90% (214/239) of surveyed APs, beating RSSI and 1-RTT NLS baselines.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+          </div>
+          <h3>5.1 m Device Error</h3>
+          <p>4.5 m median error across 10 real-world venues and 57 evaluation waypoints.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+              <polyline points="17 18 23 18 23 12"></polyline>
+            </svg>
+          </div>
+          <h3>75% Lower Error</h3>
+          <p>75% lower than FLP (20.7 m) and 33% lower than standalone PDR (7.6 m).</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3>42 Trajectories</h3>
+          <p>Evaluated across 8 public venue categories spanning 2 countries in the wild.</p>
+        </article>
+      </div>
+      <p class="section-note">Full technical details and evaluation results will be shared upon publication.</p>
+    </section>
+
+    <!-- ==================== HOW DOES IT WORK ==================== -->
+    <section id="how-it-works">
+      <h2>How Does It Work?</h2>
+      <div class="how-overview">
+        <ul class="how-list">
+          <li><strong>Passive On-Device Sensing:</strong> As the user walks naturally indoors, the smartphone passively detects nearby Wi-Fi APs, measures one-sided RTT (1-RTT) ranges to unmodified APs, and tracks relative movement using onboard inertial sensors—completely offline.</li>
+          <li><strong>Offset-Free AP Discovery:</strong> Standard 1-RTT ranges include an unknown hardware turnaround offset. Comparing range differences along the walking path cancels this offset and narrows down each AP&rsquo;s location.</li>
+          <li><strong>Drift-Bounded User Tracking:</strong> Once nearby APs are localized with high confidence, APLoc uses them as virtual anchors to periodically align the user&rsquo;s path and keep inertial drift in check.</li>
+          <li><strong>Closed Feedback Loop:</strong> Corrected user positions continuously feed back to refine new and existing AP estimates, enabling zero-setup indoor localization in unseen spaces without maps, beacons, or credentials.</li>
+        </ul>
+
+        <div class="how-figures">
+          <figure class="how-figure">
+            <div class="how-figure-frame">
+              <img
+                src="assets/images/system-overview.png"
+                alt="High-level three-layer system overview of APLoc showing sensing, AP localization, and user localization in a closed loop"
+                width="1200"
+                height="896"
+                loading="lazy"
+              />
+            </div>
+            <figcaption><strong>System Overview:</strong> Three-layer closed loop linking sensing, AP mapping, and user tracking.</figcaption>
+          </figure>
+
+          <figure class="how-figure">
+            <div class="how-figure-frame">
+              <img
+                src="assets/images/thal-evolution.jpg"
+                alt="Heatmap evolution across five walking positions narrowing down the estimated Wi-Fi AP region"
+                width="1200"
+                height="950"
+                loading="lazy"
+              />
+            </div>
+            <figcaption><strong>AP Convergence:</strong> Moving across multiple points narrows the AP&rsquo;s likely region (red contour).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIGURES / PICTURES ==================== -->
+    <section id="figures">
+      <h2>Overview &amp; Results</h2>
+      <div class="text-content">
+        <p>
+          Add a brief explanation of your system design, experiments, or key takeaways here, accompanied by figures below.
+        </p>
+      </div>
+
+      <div class="figure-grid">
+        <figure>
+          <!-- <img src="assets/images/figure1.png" alt="Description of figure" loading="lazy" /> -->
+          <div class="placeholder-box">Picture / Figure 2 Placeholder</div>
+          <figcaption><strong>Figure 2:</strong> Caption describing this picture or experiment.</figcaption>
+        </figure>
+
+        <figure>
+          <!-- <img src="assets/images/figure2.png" alt="Description of figure" loading="lazy" /> -->
+          <div class="placeholder-box">Picture / Figure 3 Placeholder</div>
+          <figcaption><strong>Figure 3:</strong> Caption describing this picture or comparison.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ==================== VIDEOS ==================== -->
+    <section id="videos">
+      <h2>Videos</h2>
+      <div class="video-grid">
+
+        <!-- Video 1: Embedded video example (e.g., YouTube) -->
+        <div class="video-card">
+          <h3>Presentation / Demo Video</h3>
+          <div class="placeholder-box" style="min-height: 180px; margin-bottom: 0.75rem;">
+            Video Embed Placeholder<br />
+            (Paste a YouTube <code>&lt;iframe&gt;</code> inside a <code>.video-wrapper</code>)
+          </div>
+          <!-- Example YouTube embed:
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+              title="APLoc Presentation Video"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+          -->
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">
+            Short description of the video. <a href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
+          </p>
+        </div>
+
+        <!-- Video 2: External link or short MP4 clip -->
+        <div class="video-card">
+          <h3>Supplementary Video</h3>
+          <div class="placeholder-box" style="min-height: 180px; margin-bottom: 0.75rem;">
+            Supplementary Video Placeholder<br />
+            (Link to YouTube/Vimeo or short compressed <code>.mp4</code>)
+          </div>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">
+            Additional qualitative results or walkthrough. <a href="#" target="_blank" rel="noopener noreferrer">Open Video Link &rarr;</a>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== APP SCREENSHOTS ==================== -->
+    <section id="screenshots">
+      <h2>App Screenshots</h2>
+      <div
+        class="carousel"
+        id="screenshot-carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="APLoc Android App Screenshots"
+        tabindex="0">
+
+        <div class="carousel-viewport">
+          <button class="carousel-arrow carousel-arrow--prev" type="button" aria-label="Previous screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <figure
+            class="carousel-slide"
+            data-pos="center"
+            data-title="Tracking View"
+            data-desc="Live indoor tracking showing estimated Wi-Fi AP locations and real-time user position.">
+            <img src="assets/images/screenshots/screen-01.jpg" alt="APLoc Tracking View showing estimated AP markers and user position on indoor map" width="540" height="1170" />
+          </figure>
+
+          <figure
+            class="carousel-slide"
+            data-pos="next"
+            data-title="Navigation Menu"
+            data-desc="Switch smoothly between Tracking View, Planning View, Ranging Status, Sensors, and Settings.">
+            <img src="assets/images/screenshots/screen-02.jpg" alt="Navigation drawer of the SMU Ranger Android app" width="540" height="1170" loading="lazy" />
+          </figure>
+
+          <figure
+            class="carousel-slide"
+            data-pos="far-next"
+            data-title="Planning View"
+            data-desc="Multi-floor waypoint and route planning view for structured walkthroughs and evaluation.">
+            <img src="assets/images/screenshots/screen-03.jpg" alt="Planning View displaying numbered indoor waypoints and route path" width="540" height="1170" loading="lazy" />
+          </figure>
+
+          <figure
+            class="carousel-slide"
+            data-pos="hidden"
+            data-title="Ranging Status — Available APs"
+            data-desc="Discovers nearby Wi-Fi BSSIDs along with live signal strength (RSSI) and channel frequency.">
+            <img src="assets/images/screenshots/screen-04.jpg" alt="Ranging Status screen listing nearby Wi-Fi BSSIDs, RSSI, and frequency" width="540" height="1170" loading="lazy" />
+          </figure>
+
+          <figure
+            class="carousel-slide"
+            data-pos="hidden"
+            data-title="Access Point RTT Details"
+            data-desc="Per-AP protocol capability inspection and live Wi-Fi ranging measurement diagnostics.">
+            <img src="assets/images/screenshots/screen-05.jpg" alt="Access Point RTT Details showing protocol capabilities and ranging measurements" width="540" height="1170" loading="lazy" />
+          </figure>
+
+          <figure
+            class="carousel-slide"
+            data-pos="far-prev"
+            data-title="Live Sensors Monitor"
+            data-desc="Real-time accelerometer, gyroscope, step detection, barometric pressure, and orientation data.">
+            <img src="assets/images/screenshots/screen-06.jpg" alt="Live Sensors screen showing IMU, steps, pressure, and orientation" width="540" height="1170" loading="lazy" />
+          </figure>
+
+          <figure
+            class="carousel-slide"
+            data-pos="prev"
+            data-title="Configuration &amp; Settings"
+            data-desc="Configure startup modes, IMU tracking, and Wi-Fi ranging operation parameters on device.">
+            <img src="assets/images/screenshots/screen-07.jpg" alt="Configuration and Settings screen for device and startup parameters" width="540" height="1170" loading="lazy" />
+          </figure>
+
+          <button class="carousel-arrow carousel-arrow--next" type="button" aria-label="Next screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <div class="carousel-caption" aria-live="polite">
+          <p class="carousel-caption-title" id="carousel-title">Tracking View</p>
+          <p class="carousel-caption-desc" id="carousel-desc">Live indoor tracking showing estimated Wi-Fi AP locations and real-time user position.</p>
+        </div>
+
+        <div class="carousel-controls">
+          <span class="carousel-counter" id="carousel-counter">1 / 7</span>
+          <div class="carousel-dots" role="tablist" aria-label="Choose a screenshot"></div>
+          <button class="carousel-toggle" type="button" id="carousel-toggle" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 APLoc Authors, Singapore Management University. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    // App Screenshots Auto-Rotating Carousel
+    (() => {
+      const carousel = document.getElementById("screenshot-carousel");
+      if (!carousel) return;
+
+      const slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
+      const prevBtn = carousel.querySelector(".carousel-arrow--prev");
+      const nextBtn = carousel.querySelector(".carousel-arrow--next");
+      const dotsContainer = carousel.querySelector(".carousel-dots");
+      const titleEl = document.getElementById("carousel-title");
+      const descEl = document.getElementById("carousel-desc");
+      const counterEl = document.getElementById("carousel-counter");
+      const toggleBtn = document.getElementById("carousel-toggle");
+
+      const total = slides.length;
+      const AUTO_INTERVAL_MS = 4000;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let activeIndex = 0;
+      let isPausedByUser = prefersReducedMotion;
+      let isHoveredOrFocused = false;
+      let timerId = null;
+
+      // Build indicator dots
+      const dots = slides.map((slide, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Show screenshot ${idx + 1}: ${slide.dataset.title}`);
+        dot.addEventListener("click", () => goTo(idx, true));
+        dotsContainer.appendChild(dot);
+        return dot;
+      });
+
+      function render() {
+        slides.forEach((slide, idx) => {
+          const offset = (idx - activeIndex + total) % total;
+          let pos = "hidden";
+          if (offset === 0) pos = "center";
+          else if (offset === 1) pos = "next";
+          else if (offset === total - 1) pos = "prev";
+          else if (offset === 2) pos = "far-next";
+          else if (offset === total - 2) pos = "far-prev";
+          slide.dataset.pos = pos;
+          slide.setAttribute("aria-hidden", pos !== "center");
+        });
+
+        dots.forEach((dot, idx) => {
+          dot.setAttribute("aria-selected", idx === activeIndex ? "true" : "false");
+        });
+
+        const current = slides[activeIndex];
+        titleEl.textContent = current.dataset.title || "";
+        descEl.textContent = current.dataset.desc || "";
+        counterEl.textContent = `${activeIndex + 1} / ${total}`;
+      }
+
+      function stopTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        if (!isPausedByUser && !isHoveredOrFocused) {
+          timerId = setInterval(() => {
+            activeIndex = (activeIndex + 1) % total;
+            render();
+          }, AUTO_INTERVAL_MS);
+        }
+      }
+
+      function updateToggleButton() {
+        toggleBtn.textContent = isPausedByUser ? "Play" : "Pause";
+        toggleBtn.setAttribute("aria-pressed", String(isPausedByUser));
+      }
+
+      function goTo(index, resetTimer = false) {
+        activeIndex = (index + total) % total;
+        render();
+        if (resetTimer) startTimer();
+      }
+
+      // Click adjacent screenshots to navigate directly
+      slides.forEach((slide, idx) => {
+        slide.addEventListener("click", () => {
+          if (idx !== activeIndex) goTo(idx, true);
+        });
+      });
+
+      prevBtn.addEventListener("click", () => goTo(activeIndex - 1, true));
+      nextBtn.addEventListener("click", () => goTo(activeIndex + 1, true));
+
+      toggleBtn.addEventListener("click", () => {
+        isPausedByUser = !isPausedByUser;
+        updateToggleButton();
+        if (isPausedByUser) stopTimer();
+        else startTimer();
+      });
+
+      // Pause on hover or keyboard focus
+      carousel.addEventListener("mouseenter", () => {
+        isHoveredOrFocused = true;
+        stopTimer();
+      });
+      carousel.addEventListener("mouseleave", () => {
+        isHoveredOrFocused = false;
+        startTimer();
+      });
+      carousel.addEventListener("focusin", () => {
+        isHoveredOrFocused = true;
+        stopTimer();
+      });
+      carousel.addEventListener("focusout", (e) => {
+        if (!carousel.contains(e.relatedTarget)) {
+          isHoveredOrFocused = false;
+          startTimer();
+        }
+      });
+
+      // Keyboard navigation when focused
+      carousel.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goTo(activeIndex - 1, true);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goTo(activeIndex + 1, true);
+        }
+      });
+
+      // Touch swipe support for mobile
+      let touchStartX = 0;
+      carousel.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        stopTimer();
+      }, { passive: true });
+      carousel.addEventListener("touchend", (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) >= 40) {
+          goTo(deltaX < 0 ? activeIndex + 1 : activeIndex - 1, true);
+        } else {
+          startTimer();
+        }
+      }, { passive: true });
+
+      render();
+      updateToggleButton();
+      startTimer();
+    })();
+  </script>
+
+  <!-- When you add more interactive JavaScript later, move it to a separate file:
+  <script src="js/main.js" defer></script>
+  -->
+</body>
+</html>
