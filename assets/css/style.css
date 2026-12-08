@@ -69,10 +69,32 @@ section:first-of-type {
 }
 
 h2 {
-  font-size: 1.6rem;
+  font-size: clamp(1.35rem, 2.6vw, 1.6rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
   margin-top: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   text-align: center;
+}
+
+.section-lead {
+  margin: -0.75rem auto 1.25rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.lead-break {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .lead-break {
+    display: inline;
+  }
 }
 
 /* ==========================================================================
@@ -152,49 +174,65 @@ h2 {
 }
 
 /* ==========================================================================
-   Teaser (Portrait Photo + 16:9 Looping Video)
+   Teaser (Main Presenting Demo Video)
    ========================================================================== */
-.teaser-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  align-items: start;
+#teaser {
+  padding-top: 0.5rem;
 }
 
-@media (min-width: 720px) {
-  /* Proportions matched so a 3:4 portrait photo and 16:9 video align in height */
-  .teaser-grid {
-    grid-template-columns: 1fr 2.37fr;
-  }
-}
-
-.teaser-item {
+.teaser-showcase {
   margin: 0;
 }
 
-.teaser-photo-frame {
-  max-width: 340px;
-  margin: 0 auto;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  background-color: var(--surface-color);
+.teaser-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-wrap: balance;
 }
 
-.teaser-photo-frame img {
+.teaser-title-icon {
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--accent-color);
+  flex-shrink: 0;
+}
+
+.teaser-player {
   width: 100%;
-  height: auto;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 .teaser-video-frame {
-  border-radius: var(--radius);
+  aspect-ratio: 330 / 337;
+  background-color: #111827;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--border-color);
 }
 
-.teaser-video-frame .video-wrapper {
-  margin-bottom: 0;
-  border-radius: 0;
+.teaser-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.teaser-player .seek-control {
+  margin-top: 0.65rem;
+}
+
+.teaser-player .speed-control {
+  margin-top: 0.5rem;
+}
+
+.teaser-player .speed-btn {
+  padding: 0.35rem 0;
+  font-size: 0.84rem;
 }
 
 /* ==========================================================================
@@ -255,7 +293,7 @@ figcaption {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
-  margin-top: 1.5rem;
+  margin-top: 0;
 }
 
 @media (min-width: 520px) {
@@ -331,6 +369,7 @@ figcaption {
   max-width: 740px;
   margin: 1rem auto 0;
   font-size: 0.88rem;
+  line-height: 1.5;
   color: var(--text-secondary);
   text-align: center;
   font-style: italic;
@@ -343,7 +382,7 @@ figcaption {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  margin-top: 1.25rem;
+  margin-top: 0;
 }
 
 .how-list {
@@ -355,7 +394,7 @@ figcaption {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  font-size: 0.93rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -402,12 +441,66 @@ figcaption {
 
 .how-figure figcaption {
   margin-top: 0.45rem;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.48;
+}
+
+/* ==========================================================================
+   Results (Representative Paper Graphs)
+   ========================================================================== */
+.results-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0;
+}
+
+.results-figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .results-figures {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .result-figure--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.result-figure {
+  margin: 0;
+}
+
+.result-figure-frame {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-figure-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.result-figure figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.48;
 }
 
 /* ==========================================================================
    Videos
    ========================================================================== */
+
 .video-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -468,7 +561,7 @@ figcaption {
   left: 50%;
   transform: translateX(-50%);
   width: min(1200px, calc(100vw - 2.5rem));
-  margin-top: 1.5rem;
+  margin-top: 0;
   margin-bottom: 2rem;
 }
 
@@ -482,13 +575,51 @@ figcaption {
   background-color: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 1.15rem;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .gallery-panel h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.panel-badge {
+  display: inline-block;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.panel-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
 }
 
 .panel-body {
@@ -758,7 +889,7 @@ figcaption {
    App Screenshots Carousel
    ========================================================================== */
 .carousel {
-  margin-top: 1.5rem;
+  margin-top: 0;
   background-color: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
@@ -905,13 +1036,14 @@ figcaption {
 
 .carousel-caption-title {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-primary);
   margin: 0 0 0.2rem;
 }
 
 .carousel-caption-desc {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
   color: var(--text-secondary);
   margin: 0;
 }

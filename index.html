@@ -55,7 +55,7 @@
       <div class="links">
         <a class="btn" href="#key-features">Key Features</a>
         <a class="btn" href="#how-it-works">How Does It Work</a>
-        <a class="btn" href="#figures">Overview &amp; Results</a>
+        <a class="btn" href="#figures">Results</a>
         <a class="btn" href="#videos">Videos</a>
         <a class="btn" href="#screenshots">App Screenshots</a>
       </div>
@@ -66,44 +66,34 @@
 
     <!-- ==================== TEASER ==================== -->
     <section id="teaser">
-      <div class="teaser-grid">
-        <!-- Teaser Image -->
-        <figure class="teaser-item">
-          <div class="teaser-photo-frame">
-            <img
-              src="assets/images/teaser.jpg"
-              alt="APLoc running live on an unmodified Android smartphone showing estimated Wi-Fi AP locations on an indoor map"
-              width="900"
-              height="1200"
-            />
-          </div>
-          <figcaption>
-            <strong>APLoc on Device:</strong> Live tracking view on an unmodified Android smartphone.
-          </figcaption>
-        </figure>
-
-        <!-- Teaser Video (Local Optimized MP4: Autoplay + Muted + Seamless Loop) -->
-        <figure class="teaser-item">
+      <h2 class="teaser-title">
+        <svg class="teaser-title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        Live Walkthrough Demo In Singapore Changi Airport
+      </h2>
+      <p class="section-lead">
+        Real-time Wi-Fi AP localization and verification on a Samsung S26 Ultra Android smartphone.
+      </p>
+      <figure class="teaser-showcase">
+        <div class="teaser-player" id="teaser-player">
           <div class="teaser-video-frame">
-            <div class="video-wrapper">
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                controls
-                preload="metadata"
-                aria-label="APLoc Teaser Demo — Estimating AP and Warm-start">
-                <source src="assets/videos/teaser.mp4" type="video/mp4" />
-                Your browser does not support HTML5 video.
-              </video>
-            </div>
+            <video
+              id="teaser-video"
+              src="assets/videos/teaser2.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="auto"
+              aria-label="APLoc Live Walkthrough Demo — Walking to locate Wi-Fi APs and verifying located APs in real time">
+              Your browser does not support HTML5 video.
+            </video>
           </div>
-          <figcaption>
-            <strong>Demo Video:</strong> Estimating AP positions and warm-start localization.
-          </figcaption>
-        </figure>
-      </div>
+        </div>
+      </figure>
     </section>
 
     <!-- ==================== KEY FEATURES ==================== -->
@@ -250,30 +240,68 @@
       </div>
     </section>
 
-    <!-- ==================== FIGURES / PICTURES ==================== -->
+    <!-- ==================== RESULTS ==================== -->
     <section id="figures">
-      <h2>Overview &amp; Results</h2>
-      <div class="text-content">
-        <p>
-          Add a brief explanation of your system design, experiments, or key takeaways here, accompanied by figures below.
-        </p>
-      </div>
+      <h2>Results</h2>
+      <div class="results-overview">
+        <ul class="how-list">
+          <li><strong>AP Localization Accuracy:</strong> Achieves 3.8&nbsp;m median (4.1&nbsp;m mean) error across 42 field trajectories, outperforming RTT and RSSI baselines (<em>p</em> &lt; 0.001).</li>
+          <li><strong>Device Localization Accuracy:</strong> Reaches 5.1&nbsp;m mean error across 57 real-world checkpoints—33% lower than PDR and 75% lower than Android FLP.</li>
+          <li><strong>Fast On-the-Fly Convergence:</strong> Localizes nearby APs within ~1 minute of natural walking with zero site survey or calibration.</li>
+        </ul>
 
-      <div class="figure-grid">
-        <figure>
-           <img src="assets/images/2_1_ap_error_cdf.png" alt="AP Error CDF" loading="lazy" />
-          <figcaption>
-              <strong>Figure 2:</strong> AP localization error across 42 trajectories: (a) comparison against 1-RTT NLS baselines, (b) comparison
-              against RSSI baselines, and (c) paired per-AP error reduction (𝑝 < 0.001 against all baselines).
-          </figcaption>
-        </figure>
+        <div class="results-figures">
+          <figure class="result-figure result-figure--wide">
+            <div class="result-figure-frame">
+              <img
+                src="assets/images/2_1_ap_error_cdf.png"
+                alt="AP localization error CDFs across 42 trajectories comparing APLoc against 1-RTT NLS and RSSI baselines with paired error reductions"
+                width="2060"
+                height="725"
+                loading="lazy"
+              />
+            </div>
+            <figcaption><strong>AP Localization Error:</strong> Comparison against 1-RTT NLS and RSSI baselines across 42 field trajectories (<em>p</em> &lt; 0.001).</figcaption>
+          </figure>
 
+          <figure class="result-figure">
+            <div class="result-figure-frame">
+              <img
+                src="assets/images/device_error_distribution.png"
+                alt="Device localization error distribution across 57 checkpoints comparing APLoc, IMU-only PDR, and Android Fused Location"
+                width="2010"
+                height="852"
+                loading="lazy"
+              />
+            </div>
+            <figcaption><strong>Device Localization Error:</strong> Error distribution across 57 checkpoints in 10 real-world venues.</figcaption>
+          </figure>
+
+          <figure class="result-figure">
+            <div class="result-figure-frame">
+              <img
+                src="assets/images/ap_convergence_time.png"
+                alt="CDF of AP convergence time from first ranging contact showing first estimate, found, and settled times"
+                width="2010"
+                height="870"
+                loading="lazy"
+              />
+            </div>
+            <figcaption><strong>AP Convergence Speed:</strong> Time from first ranging contact to initial, found, and settled estimates.</figcaption>
+          </figure>
+        </div>
+
+        <p class="section-note">Representative highlights only; full evaluation, venue breakdowns, and microbenchmarks are detailed in the paper.</p>
       </div>
     </section>
 
     <!-- ==================== VIDEOS ==================== -->
     <section id="videos">
       <h2>Videos</h2>
+      <p class="section-lead">
+        Full trace playback from our real-world field evaluations across public venues in Singapore and the United States.<br class="lead-break" />
+        Select any trace below to play, scrub through the walk, or speed up playback up to 4&times;.
+      </p>
 
       <!-- Deployment videos: populated from assets/videos/videos.js by assets/js/video-gallery.js.
            Add a video: drop <Category>_<Place>.mp4 (+ posters/<same name>.png) into assets/videos/, then run
@@ -283,7 +311,15 @@
 
           <!-- Left: AP Localization (all venue categories), filter by type + search -->
           <div class="gallery-panel" data-group="ap">
-            <h3>AP Localization</h3>
+            <div class="panel-header">
+              <div class="panel-heading">
+                <h3>AP Localization</h3>
+                <span class="panel-badge">42 traces &middot; 8 venue types</span>
+              </div>
+              <p class="panel-subtitle">
+                Live discovery and mapping of unknown Wi-Fi APs during natural walks, overlaid with ground-truth AP locations and errors.
+              </p>
+            </div>
             <div class="panel-body">
               <div class="panel-player"></div>
               <div class="panel-browser">
@@ -299,7 +335,15 @@
 
           <!-- Right: User Localization, single list -->
           <div class="gallery-panel" data-group="user">
-            <h3>User Localization</h3>
+            <div class="panel-header">
+              <div class="panel-heading">
+                <h3>User Localization</h3>
+                <span class="panel-badge">10 real-world venues</span>
+              </div>
+              <p class="panel-subtitle">
+                End-to-end indoor tracking comparing APLoc against IMU-only (PDR) and Android Fused Location (FLP) at ground-truth checkpoints.
+              </p>
+            </div>
             <div class="panel-body">
               <div class="panel-player"></div>
               <div class="panel-browser">
