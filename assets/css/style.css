@@ -199,11 +199,12 @@ h2 {
   flex-shrink: 0;
 }
 
-/* Automatically size player so the video itself fits within the browser viewport height */
+/* Automatically size player so the video itself fits within the browser viewport height
+   across phones (portrait & landscape), tablets, laptops, and large monitors */
 .teaser-player {
   width: 100%;
   max-width: min(100%, max(240px, calc((100vh - 32px) * 330 / 337 + 26px)));
-  max-width: min(100%, max(240px, calc((100dvh - 32px) * 330 / 337 + 26px)));
+  max-width: min(100%, max(240px, calc((100svh - 32px) * 330 / 337 + 26px)));
   margin: 0 auto;
   background-color: var(--surface-color);
   border: 1px solid var(--border-color);
@@ -253,6 +254,7 @@ h2 {
   background-color: var(--bg-color);
   color: var(--text-primary);
   cursor: pointer;
+  touch-action: manipulation;
   transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -278,6 +280,64 @@ h2 {
 .teaser-player .speed-btn {
   padding: 0.35rem 0;
   font-size: 0.84rem;
+  touch-action: manipulation;
+}
+
+.video-subsection {
+  margin-top: -0.5rem;
+}
+
+.video-subsection .teaser-player {
+  padding: 1.15rem;
+}
+
+.video-subsection .panel-heading h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* Smartphone & narrow-tablet ergonomics */
+@media (max-width: 520px) {
+  .teaser-player {
+    padding: 0.55rem;
+  }
+
+  .video-subsection .teaser-player {
+    padding: 0.75rem;
+  }
+
+  .teaser-controls-bar {
+    gap: 0.35rem;
+  }
+
+  .player-ctrl-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .teaser-player .speed-btn {
+    font-size: 0.78rem;
+    padding: 0.4rem 0;
+  }
+}
+
+/* Easier finger scrubbing on touch devices (smartphones & tablets) */
+@media (pointer: coarse) {
+  .teaser-player .seek-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+  }
+
+  .teaser-player .seek-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 /* Fullscreen mode: keep controls cleanly below the video so captions are never covered */
@@ -289,7 +349,11 @@ h2 {
   width: 100vw;
   max-width: none;
   height: 100vh;
-  padding: 1rem;
+  height: 100dvh;
+  padding: max(0.75rem, env(safe-area-inset-top))
+    max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom))
+    max(0.75rem, env(safe-area-inset-left));
   border: none;
   border-radius: 0;
   background-color: #0f172a;
@@ -327,25 +391,6 @@ h2 {
   background-color: var(--accent-color);
   border-color: var(--accent-color);
   color: #ffffff;
-}
-
-.video-subsection {
-  margin-top: -0.5rem;
-}
-
-.video-subsection .teaser-player {
-  padding: 1.15rem;
-}
-
-.video-subsection .panel-heading h3 {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 1.12rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
 }
 
 /* ==========================================================================
