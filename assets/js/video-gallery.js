@@ -140,8 +140,7 @@
     return group;
   }
 
-  function setupTeaserPlayer() {
-    const container = document.getElementById("teaser-player");
+  function setupTeaserPlayer(container) {
     if (!container) return;
     const videoEl = container.querySelector("video");
     if (!videoEl) return;
@@ -200,7 +199,7 @@
     }
   }
 
-  setupTeaserPlayer();
+  document.querySelectorAll(".teaser-player").forEach(setupTeaserPlayer);
 
   const root = document.getElementById("video-gallery");
   if (!root) return;

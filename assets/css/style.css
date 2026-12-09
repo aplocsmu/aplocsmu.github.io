@@ -235,6 +235,25 @@ h2 {
   font-size: 0.84rem;
 }
 
+.video-subsection {
+  margin-top: -0.5rem;
+}
+
+.video-subsection .teaser-player {
+  padding: 1.15rem;
+}
+
+.video-subsection .panel-heading h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
 /* ==========================================================================
    Figures & Media Placeholders
    ========================================================================== */
