@@ -140,23 +140,118 @@
     return group;
   }
 
+  const ICON_PLAY = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>`;
+  const ICON_PAUSE = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>`;
+  const ICON_MUTED = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+  const ICON_UNMUTED = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+  const ICON_FS_ENTER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>`;
+  const ICON_FS_EXIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>`;
+
+  function buildTeaserControlBar(container, videoEl, onUserTogglePlay) {
+    const bar = el("div", "teaser-controls-bar");
+
+    // Play / Pause
+    const playBtn = el("button", "player-ctrl-btn");
+    playBtn.type = "button";
+    function syncPlay() {
+      const playing = !videoEl.paused && !videoEl.ended;
+      playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+      const label = playing ? "Pause video" : "Play video";
+      playBtn.setAttribute("aria-label", label);
+      playBtn.title = label;
+    }
+    playBtn.addEventListener("click", onUserTogglePlay);
+    videoEl.addEventListener("play", syncPlay);
+    videoEl.addEventListener("playing", syncPlay);
+    videoEl.addEventListener("pause", syncPlay);
+    videoEl.addEventListener("ended", syncPlay);
+    syncPlay();
+
+    // Seek slider + time
+    const seekControl = buildSeekControl(videoEl);
+
+    // Mute / Unmute
+    const muteBtn = el("button", "player-ctrl-btn");
+    muteBtn.type = "button";
+    function syncMute() {
+      const muted = videoEl.muted || videoEl.volume === 0;
+      muteBtn.innerHTML = muted ? ICON_MUTED : ICON_UNMUTED;
+      const label = muted ? "Unmute video" : "Mute video";
+      muteBtn.setAttribute("aria-label", label);
+      muteBtn.title = label;
+    }
+    muteBtn.addEventListener("click", () => {
+      videoEl.muted = !videoEl.muted;
+      if (!videoEl.muted && videoEl.volume === 0) videoEl.volume = 1;
+      syncMute();
+    });
+    videoEl.addEventListener("volumechange", syncMute);
+    syncMute();
+
+    // Fullscreen (fullscreens container so controls stay below the video captions)
+    const fsBtn = el("button", "player-ctrl-btn");
+    fsBtn.type = "button";
+    function isFullscreen() {
+      return document.fullscreenElement === container || document.webkitFullscreenElement === container;
+    }
+    function syncFs() {
+      const active = isFullscreen();
+      fsBtn.innerHTML = active ? ICON_FS_EXIT : ICON_FS_ENTER;
+      const label = active ? "Exit fullscreen" : "Enter fullscreen";
+      fsBtn.setAttribute("aria-label", label);
+      fsBtn.title = label;
+    }
+    fsBtn.addEventListener("click", () => {
+      if (isFullscreen()) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else if (container.requestFullscreen) {
+        container.requestFullscreen().catch(() => {});
+      } else if (container.webkitRequestFullscreen) {
+        container.webkitRequestFullscreen();
+      } else if (typeof videoEl.webkitEnterFullscreen === "function") {
+        // iOS Safari fallback
+        videoEl.webkitEnterFullscreen();
+      }
+    });
+    document.addEventListener("fullscreenchange", syncFs);
+    document.addEventListener("webkitfullscreenchange", syncFs);
+    syncFs();
+
+    bar.append(playBtn, seekControl, muteBtn, fsBtn);
+    return bar;
+  }
+
   function setupTeaserPlayer(container) {
     if (!container) return;
     const videoEl = container.querySelector("video");
     if (!videoEl) return;
 
+    videoEl.controls = false;
     videoEl.muted = true;
     videoEl.defaultMuted = true;
     videoEl.loop = true;
     videoEl.playsInline = true;
 
-    container.append(
-      buildSeekControl(videoEl),
-      buildSpeedControl(videoEl, TEASER_SPEEDS, TEASER_DEFAULT_SPEED)
-    );
-
     let hasStarted = !videoEl.paused && videoEl.currentTime > 0;
     let userPaused = false;
+
+    function togglePlay() {
+      if (videoEl.paused || videoEl.ended) {
+        userPaused = false;
+        videoEl.play().catch(() => {});
+      } else {
+        userPaused = true;
+        videoEl.pause();
+      }
+    }
+
+    videoEl.addEventListener("click", togglePlay);
+
+    container.append(
+      buildTeaserControlBar(container, videoEl, togglePlay),
+      buildSpeedControl(videoEl, TEASER_SPEEDS, TEASER_DEFAULT_SPEED)
+    );
 
     videoEl.addEventListener("playing", () => {
       hasStarted = true;

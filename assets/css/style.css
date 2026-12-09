@@ -199,8 +199,12 @@ h2 {
   flex-shrink: 0;
 }
 
+/* Automatically size player so the video itself fits within the browser viewport height */
 .teaser-player {
   width: 100%;
+  max-width: min(100%, max(240px, calc((100vh - 32px) * 330 / 337 + 26px)));
+  max-width: min(100%, max(240px, calc((100dvh - 32px) * 330 / 337 + 26px)));
+  margin: 0 auto;
   background-color: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
@@ -220,10 +224,51 @@ h2 {
   height: 100%;
   object-fit: contain;
   display: block;
+  cursor: pointer;
 }
 
-.teaser-player .seek-control {
+.teaser-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin-top: 0.65rem;
+}
+
+.teaser-controls-bar .seek-control {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.player-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.player-ctrl-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.player-ctrl-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.player-ctrl-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
 .teaser-player .speed-control {
@@ -233,6 +278,55 @@ h2 {
 .teaser-player .speed-btn {
   padding: 0.35rem 0;
   font-size: 0.84rem;
+}
+
+/* Fullscreen mode: keep controls cleanly below the video so captions are never covered */
+.teaser-player:fullscreen,
+.teaser-player:-webkit-full-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  padding: 1rem;
+  border: none;
+  border-radius: 0;
+  background-color: #0f172a;
+}
+
+.teaser-player:fullscreen .panel-header,
+.teaser-player:-webkit-full-screen .panel-header {
+  display: none;
+}
+
+.teaser-player:fullscreen .teaser-video-frame,
+.teaser-player:-webkit-full-screen .teaser-video-frame {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  background-color: #000000;
+}
+
+.teaser-player:fullscreen .seek-time,
+.teaser-player:-webkit-full-screen .seek-time {
+  color: #cbd5e1;
+}
+
+.teaser-player:fullscreen .player-ctrl-btn,
+.teaser-player:-webkit-full-screen .player-ctrl-btn,
+.teaser-player:fullscreen .speed-btn,
+.teaser-player:-webkit-full-screen .speed-btn {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.teaser-player:fullscreen .speed-btn[aria-pressed="true"],
+.teaser-player:-webkit-full-screen .speed-btn[aria-pressed="true"] {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
 }
 
 .video-subsection {
