@@ -274,23 +274,29 @@
       }
     }
 
-    tryAutoplay();
-    videoEl.addEventListener("loadedmetadata", tryAutoplay, { once: true });
-    videoEl.addEventListener("loadeddata", tryAutoplay, { once: true });
-    videoEl.addEventListener("canplay", tryAutoplay, { once: true });
-    if (document.readyState !== "complete") {
-      window.addEventListener("load", tryAutoplay, { once: true });
+    const isLazy = videoEl.hasAttribute("data-lazy-autoplay");
+
+    if (!isLazy) {
+      tryAutoplay();
+      videoEl.addEventListener("loadedmetadata", tryAutoplay, { once: true });
+      videoEl.addEventListener("loadeddata", tryAutoplay, { once: true });
+      videoEl.addEventListener("canplay", tryAutoplay, { once: true });
+      if (document.readyState !== "complete") {
+        window.addEventListener("load", tryAutoplay, { once: true });
+      }
     }
 
-    // Safari may defer muted autoplay if the video is initially below the fold
+    // Start (or retry on Safari) muted autoplay when scrolled into view
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           tryAutoplay();
           if (hasStarted) observer.disconnect();
         }
-      }, { threshold: 0.25 });
+      }, { rootMargin: isLazy ? "200px 0px" : "0px", threshold: isLazy ? 0.05 : 0.25 });
       observer.observe(videoEl);
+    } else if (isLazy) {
+      tryAutoplay();
     }
   }
 
@@ -319,9 +325,14 @@
 
     const info = el("div", "player-info");
     const tagEl = el("span", "player-tag");
+    const titleRow = el("div", "player-title-row");
     const titleEl = el("h4", "player-title");
+    const copyBtn = el("button", "copy-link-btn", "Copy link");
+    copyBtn.type = "button";
+    copyBtn.setAttribute("aria-label", "Copy direct link to this video");
+    titleRow.append(titleEl, copyBtn);
     const descEl = el("p", "player-desc");
-    info.append(tagEl, titleEl, descEl);
+    info.append(tagEl, titleRow, descEl);
 
     playerEl.append(frame, buildSeekControl(videoEl), buildSpeedControl(videoEl), info);
 
@@ -329,8 +340,31 @@
     let current = null;
     let activeCategory = "all";
     let query = "";
+    let copyTimer = null;
 
-    function load(video, autoplay) {
+    function videoIdFor(src) {
+      const file = src.split("/").pop() || src;
+      return file.replace(/\.[^.]+$/, "");
+    }
+
+    copyBtn.addEventListener("click", () => {
+      if (!current) return;
+      const hash = `#video=${encodeURIComponent(videoIdFor(current.src))}`;
+      const url = `${window.location.origin}${window.location.pathname}${window.location.search}${hash}`;
+      if (history.replaceState) history.replaceState(null, "", hash);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      copyBtn.textContent = "Copied";
+      copyBtn.classList.add("is-copied");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.textContent = "Copy link";
+        copyBtn.classList.remove("is-copied");
+      }, 1600);
+    });
+
+    function load(video, autoplay, updateHash = false) {
       current = video;
       videoEl.poster = video.poster || "";
       videoEl.preload = "none";
@@ -344,6 +378,9 @@
       listEl.querySelectorAll(".panel-item").forEach((item) => {
         item.setAttribute("aria-current", String(item.dataset.src === video.src));
       });
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, "", `#video=${encodeURIComponent(videoIdFor(video.src))}`);
+      }
       if (autoplay) videoEl.play().catch(() => {});
     }
 
@@ -362,7 +399,7 @@
         btn.setAttribute("aria-current", String(current !== null && current.src === video.src));
         btn.append(el("span", "panel-item-title", video.title));
         if (showCategory) btn.append(el("span", "panel-item-tag", labelFor(video.category)));
-        btn.addEventListener("click", () => load(video, true));
+        btn.addEventListener("click", () => load(video, true, true));
         li.append(btn);
         return li;
       }));
@@ -405,6 +442,26 @@
       playerEl.hidden = true;
       if (statusEl) statusEl.textContent = "No videos yet.";
     }
+
+    return {
+      selectById(id) {
+        const target = videos.find((v) => videoIdFor(v.src).toLowerCase() === id.toLowerCase());
+        if (!target) return false;
+        if (selectEl && activeCategory !== "all" && activeCategory !== target.category) {
+          activeCategory = "all";
+          selectEl.value = "all";
+        }
+        if (searchEl && query) {
+          query = "";
+          searchEl.value = "";
+        }
+        renderList();
+        load(target, false, false);
+        const activeBtn = listEl.querySelector('.panel-item[aria-current="true"]');
+        if (activeBtn) activeBtn.scrollIntoView({ block: "nearest" });
+        return true;
+      },
+    };
   }
 
   // Manifest is loaded via <script src="assets/videos/videos.js"> (works on file:// too)
@@ -417,13 +474,28 @@
 
   const allCategories = data.categories || [];
   const allVideos = data.videos || [];
+  const panelControllers = [];
 
   root.querySelectorAll(".gallery-panel").forEach((panel) => {
     const group = panel.dataset.group;
     const categories = allCategories.filter((c) => (c.group || "ap") === group);
     const ids = new Set(categories.map((c) => c.id));
-    setupPanel(panel, allVideos.filter((v) => ids.has(v.category)), categories);
+    panelControllers.push(setupPanel(panel, allVideos.filter((v) => ids.has(v.category)), categories));
   });
+
+  function applyVideoHash(scrollToSection) {
+    const match = window.location.hash.match(/^#video=(.+)$/);
+    if (!match) return;
+    const id = decodeURIComponent(match[1]);
+    const found = panelControllers.some((ctrl) => ctrl.selectById(id));
+    if (found && scrollToSection) {
+      const videosSection = document.getElementById("videos");
+      if (videosSection) videosSection.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  applyVideoHash(true);
+  window.addEventListener("hashchange", () => applyVideoHash(true));
 
   // Only one video plays at a time across both panels
   root.addEventListener("play", (e) => {

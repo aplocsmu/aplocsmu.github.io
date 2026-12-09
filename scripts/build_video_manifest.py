@@ -39,7 +39,7 @@ JS_PREFIX = "window.VIDEO_MANIFEST = "
 SITE_PREFIX = "assets/videos/"
 VIDEO_EXTENSIONS = {".mp4", ".webm", ".mov"}
 POSTER_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
-IGNORED_FILES = {"teaser.mp4"}
+IGNORED_FILES = {"teaser.mp4", "teaser2mosaic.mp4", "teaser3mosaic.mp4"}
 
 # Display order on the page. Keys are filename prefixes; values are labels.
 # Matching ignores case, so "FoodBeverage_..." maps to "foodbeverage".

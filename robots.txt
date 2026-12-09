@@ -1,0 +1,4 @@
+# Temporarily disallow search-engine indexing while the paper is under review.
+# Remove this file (and the noindex meta tag in index.html) upon publication.
+User-agent: *
+Disallow: /

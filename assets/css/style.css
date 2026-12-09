@@ -1276,3 +1276,221 @@ footer {
   font-size: 0.88rem;
   color: var(--text-secondary);
 }
+
+/* ==========================================================================
+   Click-to-Zoom Lightbox (Figures, Plots & Active App Screenshot)
+   ========================================================================== */
+.how-figure-frame,
+.result-figure-frame {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.how-figure-frame:hover,
+.result-figure-frame:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+}
+
+.how-figure-frame img,
+.result-figure-frame img,
+.carousel-slide[data-pos="center"] img {
+  cursor: zoom-in;
+}
+
+.how-figure-frame img:focus-visible,
+.result-figure-frame img:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.lightbox {
+  max-width: min(94vw, 1280px);
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background-color: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lightbox-img {
+  max-width: min(90vw, 1220px);
+  max-height: calc(88vh - 5rem);
+  max-height: calc(88dvh - 5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox-caption {
+  margin: 0;
+  max-width: 780px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.lightbox-close:hover {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.lightbox-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 520px) {
+  .lightbox {
+    padding: 0.65rem;
+  }
+
+  .lightbox-close {
+    top: -10px;
+    right: -10px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================================
+   Walkthrough Map Overlay Legend
+   ========================================================================== */
+.teaser-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.15rem;
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch--path {
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    to right,
+    #ef4444 0 4px,
+    transparent 4px 7px
+  );
+}
+
+.legend-swatch--ap {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(168, 85, 247, 0.35);
+  border: 2px solid #22c55e;
+}
+
+.legend-swatch--user {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+}
+
+.legend-swatch--state {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: #374151;
+  border: 1px solid #9ca3af;
+}
+
+/* ==========================================================================
+   Gallery Deep-Link Copy Button
+   ========================================================================== */
+.player-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.player-title-row .player-title {
+  margin: 0;
+}
+
+.copy-link-btn {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background-color: var(--bg-color);
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.copy-link-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.copy-link-btn.is-copied {
+  background-color: #eff6ff;
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}

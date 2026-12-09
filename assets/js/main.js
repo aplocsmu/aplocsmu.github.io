@@ -151,3 +151,98 @@
   updateToggleButton();
   startTimer();
 })();
+
+// Click-to-Zoom Lightbox for Figures, Plots, and Active App Screenshot
+(() => {
+  const targets = document.querySelectorAll(
+    ".how-figure-frame img, .result-figure-frame img, .carousel-slide img"
+  );
+  if (!targets.length) return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", "Enlarged figure view");
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "lightbox-close";
+  closeBtn.setAttribute("aria-label", "Close enlarged view");
+  closeBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+
+  const figure = document.createElement("figure");
+  figure.className = "lightbox-figure";
+
+  const imgEl = document.createElement("img");
+  imgEl.className = "lightbox-img";
+
+  const captionEl = document.createElement("figcaption");
+  captionEl.className = "lightbox-caption";
+
+  figure.append(imgEl, captionEl);
+  dialog.append(closeBtn, figure);
+  document.body.appendChild(dialog);
+
+  function openLightbox(src, alt, captionHtml) {
+    imgEl.src = src;
+    imgEl.alt = alt || "";
+    if (captionHtml) {
+      captionEl.innerHTML = captionHtml;
+      captionEl.hidden = false;
+    } else {
+      captionEl.textContent = "";
+      captionEl.hidden = true;
+    }
+    if (typeof dialog.showModal === "function") {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+    }
+  }
+
+  function closeLightbox() {
+    if (dialog.open) dialog.close();
+  }
+
+  closeBtn.addEventListener("click", closeLightbox);
+  dialog.addEventListener("click", (e) => {
+    // Clicking the backdrop outside the figure closes the lightbox
+    if (e.target === dialog) closeLightbox();
+  });
+
+  targets.forEach((img) => {
+    const isCarouselImg = Boolean(img.closest(".carousel-slide"));
+    if (!isCarouselImg) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-haspopup", "dialog");
+    }
+
+    function handleActivate() {
+      const slide = img.closest(".carousel-slide");
+      // In carousel, only enlarge when clicking the active center screenshot
+      if (slide && slide.dataset.pos !== "center") return;
+
+      let captionHtml = "";
+      if (slide) {
+        const t = slide.dataset.title || "";
+        const d = slide.dataset.desc || "";
+        captionHtml = t ? `<strong>${t}:</strong> ${d}` : d;
+      } else {
+        const parentFig = img.closest("figure");
+        const fc = parentFig && parentFig.querySelector("figcaption");
+        if (fc) captionHtml = fc.innerHTML;
+      }
+      openLightbox(img.currentSrc || img.src, img.alt, captionHtml);
+    }
+
+    img.addEventListener("click", handleActivate);
+    if (!isCarouselImg) {
+      img.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleActivate();
+        }
+      });
+    }
+  });
+})();
