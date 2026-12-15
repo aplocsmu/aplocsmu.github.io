@@ -40,6 +40,7 @@ aplocsmu.github.io/
 │   └── videos/
 │       ├── teaser2mosaic.mp4         # Changi Airport walkthrough demo
 │       ├── teaser3mosaic.mp4         # SMU multi-floor walkthrough demo
+│       ├── teaser4warmstart.mp4      # SMU Floor B1 warm-start & user localization demo
 │       ├── <Category>_<Place>.mp4    # Deployment gallery traces
 │       ├── posters/                  # Video thumbnail posters
 │       └── videos.js                 # Generated gallery manifest (window.VIDEO_MANIFEST)

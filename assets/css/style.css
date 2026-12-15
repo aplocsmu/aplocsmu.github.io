@@ -287,6 +287,37 @@ h2 {
   margin-top: -0.5rem;
 }
 
+/* Side-by-side walkthrough demo pair aligned with the 1200px gallery above */
+.demo-pair {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100vw - 2.5rem));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.demo-pair-item {
+  min-width: 0;
+}
+
+.demo-pair .teaser-player {
+  max-width: none;
+  width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .demo-pair {
+    left: auto;
+    transform: none;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
 .video-subsection .teaser-player {
   padding: 1.15rem;
 }
@@ -294,12 +325,17 @@ h2 {
 .video-subsection .panel-heading h3 {
   margin: 0;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.45rem;
   font-size: 1.12rem;
+  line-height: 1.32;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text-primary);
+}
+
+.video-subsection .teaser-title-icon {
+  margin-top: 0.14em;
 }
 
 /* Smartphone & narrow-tablet ergonomics */
@@ -778,6 +814,25 @@ figcaption {
   font-size: 0.86rem;
   line-height: 1.48;
   color: var(--text-secondary);
+}
+
+.panel-subtitle-list {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.panel-subtitle-list li::marker {
+  color: var(--accent-color);
+}
+
+.panel-subtitle-list strong {
+  color: var(--text-primary);
 }
 
 .panel-body {
@@ -1452,6 +1507,27 @@ footer {
   border-radius: 3px;
   background-color: #374151;
   border: 1px solid #9ca3af;
+}
+
+.legend-swatch--gt {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: #111827;
+}
+
+.legend-swatch--warmstart {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: #2563eb;
+}
+
+.legend-swatch--flp {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: #f97316;
 }
 
 /* ==========================================================================
